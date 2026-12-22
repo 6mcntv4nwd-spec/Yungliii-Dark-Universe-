@@ -352,7 +352,11 @@ $('#sb').style.opacity=p.c.s?.4:1;const u2=sv.u[p.i];$('#nb').style.opacity=(!u2
 if(g.cut>0){const bs=g.en.find(e=>e.boss);if(bs){c.fillStyle='#000d';c.fillRect(0,0,480,270);c.save();c.translate(240,236);c.scale(3,3);E(c,{x:0,y:0,t:bs.t,d:-1,h:bs.h},Math.sin(g.t*.2)*2);c.restore();c.textAlign='center';c.fillStyle='#f33';c.font='bold 14px monospace';c.fillText('⚠ BOSS ⚠',240,38);c.fillStyle='#fff';c.font='bold 26px monospace';c.fillText((bs.nm||NM[bs.t]).toUpperCase(),240,70);c.fillStyle='#aaa';c.font='11px monospace';c.fillText('Tippen zum Überspringen',240,262);c.textAlign='left'}}
 if(g.over&&g.over<3){c.fillStyle='#000b';c.fillRect(0,0,480,270);c.fillStyle=g.over==2?'#0f8':'#f33';c.font='bold 28px monospace';c.textAlign='center';if(g.over==2){c.font='bold 24px monospace';c.fillText('HERZLICHEN GLÜCKWUNSCH!',240,105);c.font='bold 20px monospace';c.fillText('Du hast es geschafft!',240,135)}else c.fillText('GAME OVER',240,125);c.fillStyle='#fff';c.font='14px monospace';if(g.over==2)c.fillText('★ '+g.sc+'  ·  💰 '+sv.coins,240,160);c.fillText(g.over==2?'Tippe für die Lobby':'Tippe zum Neustart',240,g.over==2?185:155);c.textAlign='left'}}
 let pt=0;function pv(){pt++;const t=pt%260,c=PV;c.clearRect(0,0,60,60);const st=t<100?'r':t<130?'a':t<180?'r':t<215?'s':'i';{const q=C[sC].s[1]>4?1.6:1.9;D(c,sC,30,52,1,st,pt,q,st=='s');P2.clearRect(0,0,60,60);D(P2,sC,30,52,1,st,pt,q,st=='s')}}
-function loop(){requestAnimationFrame(loop);if(G&&$('#gm').style.display=='block'){upd();drw()}else pv()}
+const STEP=1000/60;let lastT=0,acc=0;
+if(matchMedia('(pointer:coarse)').matches)Object.defineProperty(X,'shadowBlur',{get:()=>0,set(){}});
+function loop(now){requestAnimationFrame(loop);if(now===undefined)return;acc+=lastT?Math.min(now-lastT,100):STEP;lastT=now;let n=0,game=false;
+while(acc>=STEP-2&&n<3){acc-=STEP;n++;game=!!(G&&$('#gm').style.display=='block');if(game)upd();else pv()}
+if(n==3&&acc>0)acc=0;if(n&&game&&G)drw()}
 function go(){_ctlHid=0;$('#ctl').style.display='';if(!ok(sC))sC=0;keys={};$('#lv').classList.remove('on');au();save();$('#sel').style.display='none';$('#gm').style.display='block';G=null;G=mk(sL);G.sc=0}
 $('#go').onclick=go;$('#menu').onclick=toLobby;
 cv.onpointerdown=()=>{if(!G)return;if(G.cut>0)G.cut=0;else if(G.over==2)toLobby();else if(G.over==1){sL=G.i;go()}};
