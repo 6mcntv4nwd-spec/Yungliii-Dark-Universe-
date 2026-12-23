@@ -2611,5 +2611,19 @@ requestAnimationFrame(L)};L()})();
 /* Cyber-Bossskelett & Mystic Alien schwerer: mehr Leben, schneller */
 const _bcH=bossC;bossC=function(i){const e=_bcH(i);if(i==29||i==44){e.hp=e.mh=Math.round(e.hp*1.5);if(e.h2)e.h2=Math.round(e.h2*1.5)}return e};
 const _dmH=doom;doom=function(e,p){_dmH(e,p);if((e.t==33||e.t==40)&&G&&G.t%3==0&&e.hp>0)_dmH(e,p)};
+/* Vollbild & alle Geräte */
+(()=>{const d=document,el=d.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen,
+ isFs=()=>d.fullscreenElement||d.webkitFullscreenElement,app=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,
+ pc=!navigator.maxTouchPoints&&matchMedia('(pointer:fine)').matches;
+ const full=()=>{if(!req||isFs()||app)return;try{const r=req.call(el);const lock=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};r&&r.then?r.then(lock).catch(()=>{}):lock()}catch(e){}};
+ const toggle=()=>{if(isFs()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else full()};
+ for(const q of ['#y2kb','#go','#nx'])d.querySelector(q)?.addEventListener('click',full);
+ if(req&&!app){const b=d.createElement('button');b.textContent='⛶ Vollbild';b.style.cssText='position:absolute;top:8px;right:8px;width:auto;min-width:0;margin:0;padding:6px 10px;font-size:12px;z-index:5';b.onclick=toggle;$('#sel').append(b);
+  const up=()=>b.style.display=isFs()?'none':'';d.addEventListener('fullscreenchange',up);d.addEventListener('webkitfullscreenchange',up)}
+ addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;const k=e.key.length==1?e.key.toLowerCase():e.key;if(k=='f')toggle();if(k=='Shift')keys.d=1});
+ addEventListener('keyup',e=>{if(e.key=='Shift')keys.d=0});
+ if(pc){const st=d.createElement('style');st.textContent='#ctl,#joy{display:none!important}';d.head.append(st)}
+ if(!req&&!app&&/iPhone|iPod|iPad/.test(navigator.userAgent)){const h=d.createElement('div');h.textContent='Vollbild: Teilen → „Zum Home-Bildschirm“';h.style.cssText='position:relative;font:12px sans-serif;color:#e8f8ff;background:#000a;padding:4px 10px;border-radius:9px';$('#y2kb').after(h)}
+})();
 </script>
 </body></html>
