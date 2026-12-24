@@ -181,7 +181,7 @@ function upg(){const u=sv.u[sC],k=C[sC],up=$('#up');up.innerHTML='<div>💰 '+sv
 const o=[['h','❤ Leben +1 ('+u.h+'/5)',u.h<5?250*(u.h+1):0],['d','⚔ Schaden ('+u.d+'/5)',u.d<5?300*(u.d+1):0],['s','🕶 Sonnenbrille'+(u.s?' ✓':''),u.s?0:500],['c','🧢 Cappy +1 Leben'+(u.c?' ✓':''),u.c?0:300],['sh','👟 Schuhe +25% Tempo'+(u.sh?' ✓':''),u.sh?0:400],['n','✦ Neue Attacke: '+N2[sC][0]+(u.n?' ✓':''),u.n?0:800]];
 o.forEach(a=>{const b=document.createElement('button');b.textContent=a[1]+(a[2]?' – '+a[2]:'');b.disabled=!a[2]||sv.coins<a[2];b.style.color=k.col;b.style.margin='2px';b.onclick=()=>{sv.coins-=a[2];u[a[0]]++;save();info()};up.append(b)});
 if(u.s){const b=document.createElement('button');b.textContent=u.off?'🕶 Sonnenbrille anlegen':'🕶 Sonnenbrille ablegen';b.style.color=k.col;b.style.margin='2px';b.onclick=()=>{u.off=u.off?0:1;save();info()};up.append(b)}
-const d=document.createElement('div');d.style.cssText='font-size:12px;opacity:.7;margin:6px';d.textContent='✦ '+N2[sC][0]+': '+N2[sC][1]+' (Taste L oder ✦-Knopf)';up.append(d)}
+const d=document.createElement('div');d.style.cssText='font-size:12px;opacity:.7;margin:6px';d.textContent='✦ '+N2[sC][0]+': '+N2[sC][1]+' (Taste '+((sv.keys||{}).n||'l').toUpperCase()+' oder ✦-Knopf)';up.append(d)}
 function cfgUI(){$('#snd').textContent='🔊 Ton: '+(sv.cfg.snd?'AN':'AUS');[...$('#bsz').children].forEach((b,i)=>b.className=i==sv.cfg.bs?'on':'');document.documentElement.style.setProperty('--k',[.8,1,1.25][sv.cfg.bs])}
 function lvDone(g){keys={};$('#lvs').innerHTML=ttl(g,W[g.i/3|0],0)+'<br>💰 '+sv.coins;$('#lv').classList.add('on')}
 function toLobby(){save();$('#lv').classList.remove('on');$('#gm').style.display='none';$('#sel').style.display='block';keys={};show('mm')}
@@ -579,7 +579,7 @@ function upg2(){const u=sv.u[sC],k=C[sC],up=$('#up'),L=lvl();up.innerHTML='<div>
 const o=[['h','❤ Leben +1 ('+u.h+'/5)',u.h<5?HC[u.h]:0,u.h>=3&&L<10?'Level 10':''],['d','⚔ Schaden ('+u.d+'/5)',u.d<5?DC2[u.d]:0,u.d>=3&&L<14?'Level 14':''],['s','🕶 Sonnenbrille'+(u.s?' ✓':''),u.s?0:1500,L<8?'Level 8':''],['c','🧢 Cappy +1 Leben'+(u.c?' ✓':''),u.c?0:1200,qdone(sC,0)?'':'Quest: 40 Gegner besiegen'],['sh','👟 Schuhe +25% Tempo'+(u.sh?' ✓':''),u.sh?0:1500,L<12?'Level 12':qdone(sC,1)?'':'Quest: eine Welt schaffen'],['n','✦ Neue Attacke: '+N2[sC][0]+(u.n?' ✓':''),u.n?0:4000,L<18?'Level 18':!qdone(sC,2)?'Quest: 600 Münzen im Level':!sv.bn?'Boss ohne Schaden besiegen':'']];
 o.forEach(a=>{const b=document.createElement('button');b.textContent=a[1]+(a[2]?' – '+a[2]:'')+(a[3]?' 🔒 '+a[3]:'');b.disabled=!a[2]||sv.coins<a[2]||!!a[3];b.style.color=k.col;b.style.margin='2px';b.onclick=()=>{sv.coins-=a[2];u[a[0]]++;save();info()};up.append(b)});
 if(u.s){const b=document.createElement('button');b.textContent=u.off?'🕶 Sonnenbrille anlegen':'🕶 Sonnenbrille ablegen';b.style.color=k.col;b.style.margin='2px';b.onclick=()=>{u.off=u.off?0:1;save();info()};up.append(b)}
-const d=document.createElement('div');d.style.cssText='font-size:12px;opacity:.7;margin:6px';d.textContent='✦ '+N2[sC][0]+': '+N2[sC][1]+' (Taste L oder ✦-Knopf) · Quests: Menü → Quests';up.append(d)}
+const d=document.createElement('div');d.style.cssText='font-size:12px;opacity:.7;margin:6px';d.textContent='✦ '+N2[sC][0]+': '+N2[sC][1]+' (Taste '+((sv.keys||{}).n||'l').toUpperCase()+' oder ✦-Knopf) · Quests: Menü → Quests';up.append(d)}
 upg=upg2;const _rq4=rq2;rq2=function(){_rq4();const bx=$('#qbox'),k=C[sC],h=document.createElement('div');h.style.marginTop='14px';h.innerHTML='<b style="color:'+k.col+'">🧍 Charakter-Quests: '+k.n+'</b><br><span style="opacity:.6;font-size:12px">Charakter in der Auswahl wechseln für andere Quests</span>';bx.append(h);CQ.forEach((q,j)=>{const done=qdone(sC,j),got=sv.cd[sC+'_'+j],d=document.createElement('div');d.style.margin='6px 0';d.innerHTML=(got?'✓ ':'')+q[0]+': <b>'+Math.min(qprog(sC,j),q[1])+' / '+q[1]+'</b> · Belohnung '+CQR[j]+' 💰';if(done&&!got){const b=document.createElement('button');b.textContent='🎁 Abholen';b.onclick=()=>{sv.cd[sC+'_'+j]=1;sv.coins+=CQR[j];save();rq2()};d.append(b)}bx.append(d)});const b2=document.createElement('div');b2.style.margin='6px 0';b2.innerHTML='🏅 Boss ohne Schaden besiegen: <b>'+(sv.bn?'✓ geschafft':'offen')+'</b> <span style="opacity:.6;font-size:12px">(schaltet „Neue Attacke" frei)</span>';bx.append(b2)};
 /* Hintergründe & Partikel */
 function bgx(c,g,cx,t){const wi=cw(g);if(wi<9)return;c.save();
@@ -714,7 +714,7 @@ let c2=card('🎩 Kopfbedeckung','(+1 Leben · nur eine gleichzeitig)');const gr
 HATS.forEach((h,j)=>{const own=j==4?sv.crown:(u.acc|0)&(1<<j),on=(u.eq|0)==j+1;let st,fn,dis=0,cls='uh';if(!own&&j==4){st='🔒 im Dschungeltempel finden';fn=()=>{};dis=1}else if(!own){st=h[1]+' 💰'+(sv.coins<h[1]?'<br>'+need(h[1]):'');fn=()=>{if(sv.coins<h[1])return;sv.coins-=h[1];u.acc=(u.acc|0)|(1<<j);u.eq=j+1;save();info()};dis=sv.coins<h[1]}else{st=on?'✓ Angelegt · tippen zum Ablegen':'Besitzt · tippen zum Anlegen';fn=()=>{u.eq=on?0:j+1;save();info()};if(on)cls+=' on'}btn(gr,h[0]+'<small>'+st+'</small>',fn,dis,cls)});
 /* 3) Spezialattacke */
 const rq=[['Charakter-Level 6 erreichen',lv>=6,'Level '+lv+' / 6']];const nr=u.n?'':rq.some(r=>!r[1])?'x':'';
-let c3=card('✦ Spezialattacke',u.n?'✓ freigeschaltet':'');c3.insertAdjacentHTML('beforeend','<div><b>'+N2[sC][0]+'</b><br><span style="font-size:12px;opacity:.8">'+N2[sC][1]+'</span><br><span style="font-size:11px;opacity:.6">Taste L oder ✦-Knopf</span></div>');
+let c3=card('✦ Spezialattacke',u.n?'✓ freigeschaltet':'');c3.insertAdjacentHTML('beforeend','<div><b>'+N2[sC][0]+'</b><br><span style="font-size:12px;opacity:.8">'+N2[sC][1]+'</span><br><span style="font-size:11px;opacity:.6">Taste '+((sv.keys||{}).n||'l').toUpperCase()+' oder ✦-Knopf</span></div>');
 if(!u.n){let h='<div class="ureq-t">Voraussetzungen:</div>';rq.forEach(r=>{h+='<div class="ureq '+(r[1]?'ok':'no')+'">'+(r[1]?'✓':'✗')+' '+r[0]+' <span style="opacity:.7">('+r[2]+')</span></div>'});c3.insertAdjacentHTML('beforeend',h);btn(c3,'Freischalten – 4500 💰'+(!nr&&sv.coins<4500?'<small>'+need(4500)+'</small>':nr?'<small>🔒 erst Charakter-Level 6 erreichen</small>':''),()=>{if(sv.coins<4500)return;sv.coins-=4500;u.n=1;save();info()},sv.coins<4500||!!nr)}
 dv0=document.createElement('div');dv0.style.cssText='font-size:12px;opacity:.6;margin:6px';dv0.textContent='Quests findest du im Hauptmenü → Quests';up.append(dv0)};
 var dv0;
@@ -3940,6 +3940,63 @@ rp=function(){const[l,x,n]=xpLv(),box=q$('#ptr');
   if(can)b.onclick=()=>{sv.xc[v]=1;if(d){sv.dia+=d;sv.dc[v]=1}if(v==50)sv.title='👑 UNIVERSUM-LEGENDE';if(h!==undefined){sv.un[h]=1;showUnlock(h,'XP-Pfad Level '+v+'!')}else if(!d)sv.coins+=v*50;save();rp();info()};
   box.append(b)}};
 info();
+})();
+</script>
+<script>
+/* ===== v61: große Bildschirme füllen, Tasten belegen (PC) ===== */
+(function(){
+const q$=x=>document.querySelector(x),mm=q$('#mm'),sel=q$('#sel'),root=document.documentElement;
+const cv=document.createElement('canvas');cv.id='lbg';mm.prepend(cv);
+const st=document.createElement('style');st.textContent=`
+#lbg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body #mm #pv2{width:min(52vh,38vw)!important;-webkit-mask-image:radial-gradient(ellipse 58% 66% at 50% 50%,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse 58% 66% at 50% 50%,#000 68%,transparent 100%)}
+.big-ui #lbL,.big-ui #lbR{top:calc(58px * var(--ui))}
+.big-ui #lbL,.big-ui #lbB,.big-ui #mm #pr,.big-ui #mm h1,.big-ui #lbR,.big-ui #lbP,.big-ui #mm .coin,.big-ui #dmm{transform:scale(var(--ui))}
+.big-ui #lbL,.big-ui #mm #pr{transform-origin:0 0}.big-ui #lbR,.big-ui #mm .coin,.big-ui #dmm{transform-origin:100% 0}
+.big-ui #lbB{transform-origin:0 100%}.big-ui #lbP{transform-origin:100% 100%}.big-ui #mm h1{transform-origin:50% 0}
+.big-ui #mm #lbW{transform:translateX(-50%) scale(var(--ui));transform-origin:50% 100%}
+.big-ui body #mm .coin,.big-ui #dmm{right:calc(8px + 120px * var(--ui))}.big-ui body #mm .coin{right:8px}
+.big-ui #sel>div:not(#mm){zoom:var(--zs)}
+.big-ui body #mm h1{font-size:calc(17px * var(--ui))!important;transform:none}
+#kb{margin:14px auto;max-width:360px}#kb button{display:flex;justify-content:space-between;width:100%;margin:6px 0;padding:10px 14px}`;
+document.head.append(st);
+let ui=1,zs=1;
+function size(){const w=innerWidth,h=innerHeight,big=w>=900&&h>=600;
+ ui=big?Math.max(1,Math.min(2.2,w/700,h/420)):1;zs=big?Math.max(1,Math.min(1.8,w/844,h/500)):1;
+ root.classList.toggle('big-ui',big);root.style.setProperty('--ui',ui);root.style.setProperty('--zs',zs);
+ cv.width=w;cv.height=h;fitZ();scene()}
+function fitZ(){const chs=q$('#chs'),cw=q$('#cw');if(zs>1){chs.style.setProperty('--vh',innerHeight/zs/100+'px');if(sel.clientHeight)cw.style.height=Math.max(200,sel.clientHeight/zs-80)+'px'}else chs.style.removeProperty('--vh')}
+/* Kulisse: Sterne, Stadt, Neonboden, die anderen Helden */
+function scene(){if(q$('#sel').style.display=='none'||mm.style.display=='none')return;
+ const c=cv.getContext('2d'),W0=cv.width,H=cv.height,t=Date.now()/1000,hz=H*.68,rnd=i=>(Math.sin(i*91.7)*4375.5)%1,a=i=>Math.abs(rnd(i));
+ c.clearRect(0,0,W0,H);
+ for(let i=0;i<90;i++){c.globalAlpha=.25+.5*Math.abs(Math.sin(t+i));c.fillStyle='#cfe';c.fillRect(a(i)*W0,a(i+200)*hz*.8,2,2)}c.globalAlpha=1;
+ for(let x=0,i=0;x<W0;i++){const w=40+a(i)*60,h=H*(.08+a(i+50)*.24);c.fillStyle='#170c30';c.fillRect(x,hz-h,w-4,h);
+  for(let y=hz-h+8;y<hz-8;y+=14)for(let k=8;k<w-14;k+=14)if(a(i*31+k+y)>.65){c.fillStyle=a(k+y)>.5?'#ff2bd688':'#39f5ff88';c.fillRect(x+k,y,5,6)}x+=w}
+ const g=c.createLinearGradient(0,hz,0,H);g.addColorStop(0,'#3a1466');g.addColorStop(1,'#0b0618');c.fillStyle=g;c.fillRect(0,hz,W0,H-hz);
+ c.strokeStyle='#ff2bd655';c.beginPath();for(let i=-12;i<=12;i++){c.moveTo(W0/2+i*W0*.03,hz);c.lineTo(W0/2+i*W0*.14,H)}for(let k=0;k<8;k++){const y=hz+(H-hz)*((k+t*.3)%8/8)**2;c.moveTo(0,y);c.lineTo(W0,y)}c.stroke();
+ if(W0<900||H<600)return;
+ const others=[0,1,2,5,6,7,8,10,13,14].filter(i=>i!=sC).slice(0,6),pos=[[.08,.74,1],[.17,.70,.85],[.27,.73,.95],[.73,.73,.95],[.83,.70,.85],[.92,.74,1]];
+ others.forEach((i,k)=>{const[px,py,s]=pos[k],x=px*W0,y=py*H+H*.03,sc=Math.min(H/140,W0/190)*s;
+  c.fillStyle='#39f5ff33';c.beginPath();c.ellipse(x,y,sc*13,sc*3,0,0,7);c.fill();c.globalAlpha=ok(i)?1:.45;D(c,i,x,y,k<3?1:-1,'i',t*8+k,sc,0);c.globalAlpha=1})}
+setInterval(scene,150);
+const _s=show;show=function(id){_s(id);fitZ();scene()};const _i=info;info=function(){_i();fitZ()};
+addEventListener('resize',()=>setTimeout(size,60));
+/* Tastenbelegung */
+const ACT={a:'⚔ Angriff',s:'★ Spezialfähigkeit',n:'✦ Ultra-Attacke'},DEF={a:'j',s:'k',n:'l'};
+sv.keys=Object.assign({},DEF,sv.keys);
+const BLOCK=['arrowleft','arrowright','arrowup','arrowdown','a','d','w',' ','shift','escape','f','tab','enter','meta','control','alt'];
+function bind(){for(const k in km)if(ACT[km[k]])delete km[k];for(const x in ACT){const k=sv.keys[x];km[k]=x;if(k.length==1)km[k.toUpperCase()]=x}keys.a=keys.s=keys.n=0}
+const box=document.createElement('div');box.id='kb';q$('#rs').before(box);let wait=null;
+function draw2(msg){box.innerHTML='<b>⌨ Tasten für Attacken</b>';for(const x in ACT){const b=document.createElement('button');b.innerHTML='<span>'+ACT[x]+'</span><b>'+(wait==x?'Taste drücken …':sv.keys[x].toUpperCase())+'</b>';b.onclick=()=>{wait=x;b.blur();draw2()};box.append(b)}
+ const r=document.createElement('button');r.textContent='Standard (J, K, L)';r.onclick=()=>{sv.keys=Object.assign({},DEF);wait=null;bind();save();draw2()};box.append(r);
+ if(msg)box.insertAdjacentHTML('beforeend','<small>'+msg+'</small>')}
+addEventListener('keydown',e=>{if(!wait)return;e.preventDefault();e.stopImmediatePropagation();const k=e.key.toLowerCase();
+ if(k=='escape'){wait=null;return draw2()}if(BLOCK.includes(k))return draw2('Diese Taste ist schon für Bewegung oder Menü belegt.');
+ for(const x in ACT)if(sv.keys[x]==k)sv.keys[x]=sv.keys[wait];sv.keys[wait]=k;wait=null;bind();save();draw2()},true);
+document.querySelectorAll('#set .back').forEach(b=>b.addEventListener('click',()=>{wait=null;draw2()}));
+if(!matchMedia('(pointer:fine)').matches)box.style.display='none';
+bind();draw2();setTimeout(size,100);
 })();
 </script>
 </body></html>
